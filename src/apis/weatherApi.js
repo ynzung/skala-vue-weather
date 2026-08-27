@@ -73,6 +73,9 @@ export const getWeatherByCity = async (city) => {
 
 export const getWeatherById = (cityId) => requestWeather({ id: cityId })
 
+export const getWeatherByCoords = (latitude, longitude) =>
+  requestWeather({ lat: latitude, lon: longitude })
+
 export const getForecastById = async (cityId) => {
   const { data } = await weatherClient.get('/forecast', {
     params: {

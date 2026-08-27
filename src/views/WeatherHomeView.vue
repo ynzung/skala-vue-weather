@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import BaseDashboardCard from '../components/common/BaseDashboardCard.vue'
 import WeatherCard from '@/components/weather/WeatherCard.vue'
 import SearchBar from '@/components/common/SearchBar.vue'
-import { getWeatherByCity, getWeatherErrorMessage } from '@/apis/weatherApi.js'
+import { getWeatherByCity, getWeatherByCoords, getWeatherErrorMessage } from '@/apis/weatherApi.js'
 
 const router = useRouter()
 
@@ -12,7 +12,29 @@ const weatherList = ref([])
 const searchQuery = ref('')
 const selectedCityInfo = ref('')
 const loading = ref(false)
+const locationLoading = ref(false)
 const errorMessage = ref('')
+
+const getCurrentPosition = () =>
+  new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error('이 브라우저에서는 위치 기능을 지원하지 않습니다.'))
+      return
+    }
+
+    navigator.geolocation.getCurrentPosition(resolve, reject, {
+      enableHighAccuracy: false,
+      timeout: 10000,
+      maximumAge: 300000,
+    })
+  })
+
+const getLocationErrorMessage = (error) => {
+  if (error.code === 1) return '위치 권한이 거부되었습니다. 브라우저 설정을 확인해 주세요.'
+  if (error.code === 2) return '현재 위치를 확인할 수 없습니다.'
+  if (error.code === 3) return '위치 확인 시간이 초과되었습니다.'
+  return error.message || '현재 위치를 불러오지 못했습니다.'
+}
 
 const updateQuery = (newKeyword) => {
   searchQuery.value = newKeyword
@@ -36,6 +58,29 @@ const searchWeather = async () => {
     errorMessage.value = getWeatherErrorMessage(error)
   } finally {
     loading.value = false
+  }
+}
+
+const loadCurrentLocationWeather = async () => {
+  loading.value = true
+  locationLoading.value = true
+  errorMessage.value = ''
+  selectedCityInfo.value = ''
+
+  try {
+    const position = await getCurrentPosition()
+    const weather = await getWeatherByCoords(position.coords.latitude, position.coords.longitude)
+    weatherList.value = [weather]
+    selectedCityInfo.value = weather.name
+  } catch (error) {
+    weatherList.value = []
+    errorMessage.value =
+      typeof error.code === 'number'
+        ? getLocationErrorMessage(error)
+        : getWeatherErrorMessage(error)
+  } finally {
+    loading.value = false
+    locationLoading.value = false
   }
 }
 
@@ -84,8 +129,10 @@ onMounted(loadDefaultCities)
       <SearchBar
         :search-query="searchQuery"
         :loading="loading"
+        :location-loading="locationLoading"
         @update-query="updateQuery"
         @search="searchWeather"
+        @use-location="loadCurrentLocationWeather"
       />
       <p v-if="errorMessage" class="error-message" role="alert">{{ errorMessage }}</p>
     </BaseDashboardCard>

@@ -1,4 +1,6 @@
 <script setup>
+import { Location } from '@element-plus/icons-vue'
+
 defineProps({
   searchQuery: {
     type: String,
@@ -8,15 +10,20 @@ defineProps({
     type: Boolean,
     default: false,
   },
+  locationLoading: {
+    type: Boolean,
+    default: false,
+  },
 })
 
-const emit = defineEmits(['update-query', 'search'])
+const emit = defineEmits(['update-query', 'search', 'use-location'])
 
 const onKeywordChange = (event) => {
   emit('update-query', event.target.value)
 }
 
 const onSubmit = () => emit('search')
+const onUseLocation = () => emit('use-location')
 </script>
 
 <template>
@@ -30,9 +37,22 @@ const onSubmit = () => emit('search')
         placeholder="도시 이름 입력 (예: Seoul, 서울)"
         :disabled="loading"
       />
-      <button class="button search-button" type="submit" :disabled="loading || !searchQuery.trim()">
-        {{ loading ? '검색 중' : '검색' }}
+      <button
+        class="button search-button"
+        type="submit"
+        :disabled="loading || locationLoading || !searchQuery.trim()"
+      >
+        {{ loading && !locationLoading ? '검색 중' : '검색' }}
       </button>
+      <el-button
+        class="location-button"
+        :icon="Location"
+        :loading="locationLoading"
+        :disabled="loading"
+        @click="onUseLocation"
+      >
+        내 위치
+      </el-button>
     </div>
     <p class="helper-text">
       <template v-if="searchQuery">
@@ -75,9 +95,37 @@ const onSubmit = () => emit('search')
 .search-button {
   min-width: 90px;
 }
+.location-button {
+  min-width: 96px;
+  height: auto;
+  margin: 0;
+  color: #475569;
+  background: white;
+  border-color: #cbd5e1;
+  border-radius: 10px;
+  font-weight: 650;
+}
+.location-button:hover,
+.location-button:focus {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+}
 .helper-text {
   margin: 10px 0 0;
   color: var(--color-muted);
   font-size: 0.8125rem;
+}
+@media (max-width: 520px) {
+  .search-controls {
+    flex-wrap: wrap;
+  }
+  .search-input {
+    flex-basis: 100%;
+  }
+  .search-button,
+  .location-button {
+    flex: 1;
+  }
 }
 </style>
