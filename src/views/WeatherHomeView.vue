@@ -92,15 +92,17 @@ onMounted(loadDefaultCities)
 
     <BaseDashboardCard>
       <template v-slot:title>지역별 날씨 현황</template>
-      <WeatherCard
-        v-for="weather in weatherList"
-        :key="weather.id"
-        :weather-data="weather"
-        @select-card="selectCard"
-        @click-detail="goToDetail"
-      />
-      <p v-if="loading">날씨 정보를 불러오는 중입니다.</p>
-      <p v-else-if="weatherList.length === 0 && !errorMessage">표시할 날씨가 없습니다.</p>
+      <el-skeleton v-if="loading" class="weather-loading" :rows="3" animated />
+      <template v-else>
+        <WeatherCard
+          v-for="weather in weatherList"
+          :key="weather.id"
+          :weather-data="weather"
+          @select-card="selectCard"
+          @click-detail="goToDetail"
+        />
+        <p v-if="weatherList.length === 0 && !errorMessage">표시할 날씨가 없습니다.</p>
+      </template>
     </BaseDashboardCard>
 
     <p class="selection-message">

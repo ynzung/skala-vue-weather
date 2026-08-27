@@ -141,6 +141,19 @@ a {
   cursor: pointer;
 }
 
+.weather-loading {
+  grid-column: 1 / -1;
+}
+
+.weather-detail-loading {
+  padding: 20px 0;
+}
+
+.weather-loading .el-skeleton__p,
+.weather-detail-loading .el-skeleton__p {
+  height: 24px;
+}
+
 .weather-card:hover {
   background-color: #f8fbff;
   border-color: #9bbfe5;

@@ -113,7 +113,7 @@ watch(() => route.params.cityId, loadCityWeather, { immediate: true })
 
 <template>
   <div class="page simple-page weather-detail-page">
-    <p v-if="loading">상세 날씨를 불러오는 중입니다.</p>
+    <el-skeleton v-if="loading" class="weather-detail-loading" :rows="5" animated />
     <template v-else-if="cityWeather">
       <div class="weather-detail-heading">
         <img
