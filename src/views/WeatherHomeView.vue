@@ -1,10 +1,10 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import BaseDashboardCard from '../components/weather/BaseDashboardCard.vue'
-import SearchBar from '../components/weather/SearchBar.vue'
-import WeatherCard from '../components/weather/WeatherCard.vue'
-import { getWeatherByCity, getWeatherErrorMessage } from '../apis/weatherApi.js'
+import BaseDashboardCard from '../components/common/BaseDashboardCard.vue'
+import WeatherCard from '@/components/weather/WeatherCard.vue'
+import SearchBar from '@/components/common/SearchBar.vue'
+import { getWeatherByCity, getWeatherErrorMessage } from '@/apis/weatherApi.js'
 
 const router = useRouter()
 

@@ -1,6 +1,6 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
-import UnitToggler from './components/weather/UnitToggler.vue'
+import UnitToggler from './components/common/UnitToggler.vue'
 </script>
 
 <template>

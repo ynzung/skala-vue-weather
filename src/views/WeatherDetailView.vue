@@ -1,10 +1,10 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { useConfigStore } from '../stores/configStore'
-import { getForecastById, getWeatherById, getWeatherErrorMessage } from '../apis/weatherApi'
-import ForecastCard from '../components/weather/ForecastCard.vue'
-import WeatherStatCard from '../components/weather/WeatherStatCard.vue'
+import { useConfigStore } from '@/stores/configStore'
+import { getForecastById, getWeatherById, getWeatherErrorMessage } from '@/apis/weatherApi'
+import WeatherStatCard from '@/components/weather/WeatherStatCard.vue'
+import ForecastCard from '@/components/weather/ForecastCard.vue'
 
 const route = useRoute()
 const configStore = useConfigStore()
