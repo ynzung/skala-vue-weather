@@ -36,7 +36,7 @@ const getApiKey = () => {
 
 const normalizeWeather = (data) => ({
   id: String(data.id),
-  name: data.name,
+  name: data.name.replace(/-si$/i, ''),
   country: data.sys?.country ?? '',
   temp: Math.round(data.main.temp),
   feelsLike: Math.round(data.main.feels_like),
