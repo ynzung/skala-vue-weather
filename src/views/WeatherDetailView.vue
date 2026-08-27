@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { useConfigStore } from '../stores/configStore'
 import { getForecastById, getWeatherById, getWeatherErrorMessage } from '../apis/weatherApi'
 import ForecastCard from '../components/weather/ForecastCard.vue'
+import WeatherStatCard from '../components/weather/WeatherStatCard.vue'
 
 const route = useRoute()
 const configStore = useConfigStore()
@@ -29,6 +30,31 @@ const displayTemp = computed(() => {
   }
 
   return cityWeather.value.temp
+})
+
+const displayFeelsLike = computed(() => {
+  if (!cityWeather.value) return null
+  const temp = cityWeather.value.feelsLike
+  return configStore.unit === 'fahrenheit' ? Math.round((temp * 9) / 5 + 32) : temp
+})
+
+const weatherStats = computed(() => {
+  if (!cityWeather.value) return []
+
+  return [
+    { label: '날씨', value: cityWeather.value.status },
+    {
+      label: '현재 기온',
+      value: `${displayTemp.value}${configStore.unitSymbol}`,
+      featured: true,
+    },
+    { label: '습도', value: `${cityWeather.value.humidity}%` },
+    {
+      label: '체감 온도',
+      value: `${displayFeelsLike.value}${configStore.unitSymbol}`,
+    },
+    { label: '풍속', value: `${cityWeather.value.windSpeed}m/s` },
+  ]
 })
 
 const forecastGroups = computed(() => {
@@ -96,11 +122,15 @@ watch(() => route.params.cityId, loadCityWeather, { immediate: true })
         />
         <h1>{{ displayCityName }} 상세 날씨</h1>
       </div>
-      <p>날씨: {{ cityWeather.status }}</p>
-      <p>현재 기온: {{ displayTemp }}{{ configStore.unitSymbol }}</p>
-      <p>습도: {{ cityWeather.humidity }}%</p>
-      <p>체감 온도: {{ cityWeather.feelsLike }}°C</p>
-      <p>풍속: {{ cityWeather.windSpeed }}m/s</p>
+      <dl class="current-weather-stats">
+        <WeatherStatCard
+          v-for="stat in weatherStats"
+          :key="stat.label"
+          :label="stat.label"
+          :value="stat.value"
+          :featured="stat.featured"
+        />
+      </dl>
 
       <section class="forecast-section">
         <h2>5일 날씨 예보</h2>

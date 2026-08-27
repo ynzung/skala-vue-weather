@@ -173,6 +173,42 @@ a {
   height: 100px;
 }
 
+.current-weather-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 0;
+}
+
+.weather-stat {
+  min-width: 0;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.weather-stat dt {
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.weather-stat dd {
+  margin: 0;
+  overflow: hidden;
+  color: #1e293b;
+  font-size: 17px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weather-stat--featured {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
 .forecast-section {
   margin-top: 32px;
   padding: 24px;
@@ -323,6 +359,10 @@ a {
     width: 104px;
     flex: 0 0 104px;
     scroll-snap-align: start;
+  }
+
+  .current-weather-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
 }
