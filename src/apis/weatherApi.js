@@ -73,6 +73,28 @@ export const getWeatherByCity = async (city) => {
 
 export const getWeatherById = (cityId) => requestWeather({ id: cityId })
 
+export const getForecastById = async (cityId) => {
+  const { data } = await weatherClient.get('/forecast', {
+    params: {
+      id: cityId,
+      appid: getApiKey(),
+      units: 'metric',
+      lang: 'kr',
+    },
+  })
+
+  return {
+    timezoneOffset: data.city.timezone,
+    items: data.list.map((item) => ({
+      timestamp: item.dt,
+      temp: Math.round(item.main.temp),
+      status: item.weather[0]?.description ?? '정보 없음',
+      icon: item.weather[0]?.icon ?? '',
+      precipitationProbability: Math.round((item.pop ?? 0) * 100),
+    })),
+  }
+}
+
 export const getWeatherErrorMessage = (error) => {
   if (error.response?.status === 401) return 'API 키가 유효하지 않습니다.'
   if (error.response?.status === 404) return '해당 도시를 찾을 수 없습니다.'

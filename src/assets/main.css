@@ -173,6 +173,77 @@ a {
   height: 100px;
 }
 
+.forecast-section {
+  margin-top: 32px;
+  padding: 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.forecast-section h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+
+.forecast-days {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.forecast-day h3 {
+  margin: 0 0 12px;
+  color: #334155;
+  font-size: 16px;
+}
+
+.forecast-timeline {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.forecast-item {
+  min-width: 0;
+  padding: 12px 6px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  background: white;
+  border: 1px solid #dbe5ef;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12px;
+  transition: border-color 0.2s;
+}
+
+.forecast-item:hover {
+  border-color: #93b9df;
+}
+
+.forecast-item time {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.forecast-item strong {
+  font-size: 15px;
+}
+
+.forecast-item span {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.forecast-icon {
+  width: 48px;
+  height: 48px;
+}
+
 .weather-badge {
   color: #666;
   font-size: 14px;
@@ -207,6 +278,10 @@ a {
   max-width: 600px;
 }
 
+.weather-detail-page {
+  max-width: none;
+}
+
 .simple-page h1 {
   margin-top: 0;
 }
@@ -230,4 +305,24 @@ a {
   .dashboard-section__content {
     grid-template-columns: 1fr;
   }
+
+  .forecast-section {
+    margin-right: -8px;
+    margin-left: -8px;
+    padding: 18px 14px;
+  }
+
+  .forecast-timeline {
+    display: flex;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .forecast-item {
+    width: 104px;
+    flex: 0 0 104px;
+    scroll-snap-align: start;
+  }
+
 }
