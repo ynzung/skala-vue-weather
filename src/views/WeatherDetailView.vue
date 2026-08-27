@@ -14,6 +14,7 @@ const forecast = ref(null)
 const loading = ref(true)
 const errorMessage = ref('')
 const forecastErrorMessage = ref('')
+const activeForecastDate = ref('')
 
 const displayCityName = computed(() => route.query.cityName || cityWeather.value?.name || '')
 
@@ -99,6 +100,7 @@ const loadCityWeather = async (cityId) => {
 
   if (forecastResult.status === 'fulfilled') {
     forecast.value = forecastResult.value
+    activeForecastDate.value = forecastGroups.value[0]?.date ?? ''
   } else {
     forecastErrorMessage.value = getWeatherErrorMessage(forecastResult.reason)
   }
@@ -135,9 +137,13 @@ watch(() => route.params.cityId, loadCityWeather, { immediate: true })
       <section class="forecast-section">
         <h2>5일 날씨 예보</h2>
         <p v-if="forecastErrorMessage" class="error-message">{{ forecastErrorMessage }}</p>
-        <div v-else class="forecast-days">
-          <section v-for="group in forecastGroups" :key="group.date" class="forecast-day">
-            <h3>{{ group.date }}</h3>
+        <el-tabs v-else v-model="activeForecastDate" class="forecast-tabs" stretch>
+          <el-tab-pane
+            v-for="group in forecastGroups"
+            :key="group.date"
+            :label="group.date"
+            :name="group.date"
+          >
             <div class="forecast-timeline">
               <ForecastCard
                 v-for="item in group.items"
@@ -146,8 +152,8 @@ watch(() => route.params.cityId, loadCityWeather, { immediate: true })
                 :timezone-offset="forecast.timezoneOffset"
               />
             </div>
-          </section>
-        </div>
+          </el-tab-pane>
+        </el-tabs>
       </section>
     </template>
     <template v-else>
