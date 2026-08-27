@@ -1,18 +1,18 @@
 @import './base.css';
 
 :root {
-  --color-primary: #5b8fa8;
-  --color-primary-dark: #47778f;
-  --color-primary-soft: #eef6f8;
-  --color-primary-soft-strong: #dcecf1;
-  --color-primary-border: #b7d3de;
-  --el-color-primary: #5b8fa8;
-  --el-color-primary-light-3: #85aabe;
-  --el-color-primary-light-5: #adc6d2;
+  --color-primary: #4f7f9c;
+  --color-primary-dark: #3d687f;
+  --color-primary-soft: #edf3f7;
+  --color-primary-soft-strong: #dce8ef;
+  --color-primary-border: #aac3d2;
+  --el-color-primary: #4f7f9c;
+  --el-color-primary-light-3: #7da1b7;
+  --el-color-primary-light-5: #a6becd;
   --el-color-primary-light-7: #d1e0e6;
   --el-color-primary-light-8: #e1ebef;
   --el-color-primary-light-9: #f0f5f7;
-  --el-color-primary-dark-2: #47778f;
+  --el-color-primary-dark-2: #3d687f;
   --color-text: #172033;
   --color-muted: #64748b;
   --color-border: #e2e8f0;
@@ -28,7 +28,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: linear-gradient(180deg, #fafbfc 0%, #f2f5f6 100%);
+  background: linear-gradient(145deg, #f5f7f9 0%, #e9eef2 100%);
   color: var(--color-text);
   font-family:
     Pretendard,

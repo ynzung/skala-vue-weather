@@ -104,7 +104,7 @@ const handleBtnClick = () => {
 .weather-card:hover,
 .weather-card:focus-visible {
   border-color: var(--color-primary-border);
-  box-shadow: 0 10px 24px rgb(91 143 168 / 10%);
+  box-shadow: 0 12px 26px rgb(79 127 156 / 13%);
   outline: none;
 }
 .weather-heading {

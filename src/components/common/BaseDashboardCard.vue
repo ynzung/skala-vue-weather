@@ -16,7 +16,7 @@
   background: var(--color-surface);
   border: 1px solid rgb(226 232 240 / 80%);
   border-radius: 18px;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 10px 28px rgb(15 23 42 / 6%);
 }
 .dashboard-section h2 {
   margin: 0 0 18px;

@@ -26,8 +26,10 @@ const route = useRoute()
   position: sticky;
   z-index: 10;
   top: 0;
-  background: #fff;
+  background: rgb(255 255 255 / 92%);
   border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 4px 18px rgb(15 23 42 / 4%);
+  backdrop-filter: blur(12px);
 }
 .app-nav,
 .app-content {
