@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import BaseDashboardCard from '../components/common/BaseDashboardCard.vue'
 import WeatherCard from '@/components/weather/WeatherCard.vue'
@@ -10,7 +10,6 @@ const router = useRouter()
 
 const weatherList = ref([])
 const searchQuery = ref('')
-const selectedCityInfo = ref('')
 const loading = ref(false)
 const locationLoading = ref(false)
 const errorMessage = ref('')
@@ -38,7 +37,6 @@ const getLocationErrorMessage = (error) => {
 
 const updateQuery = (newKeyword) => {
   searchQuery.value = newKeyword
-  selectedCityInfo.value = ''
   errorMessage.value = ''
 }
 
@@ -51,7 +49,6 @@ const searchWeather = async () => {
   try {
     const weather = await getWeatherByCity(city)
     weatherList.value = [weather]
-    selectedCityInfo.value = weather.name
     console.log(weatherList.value)
   } catch (error) {
     weatherList.value = []
@@ -65,13 +62,11 @@ const loadCurrentLocationWeather = async () => {
   loading.value = true
   locationLoading.value = true
   errorMessage.value = ''
-  selectedCityInfo.value = ''
 
   try {
     const position = await getCurrentPosition()
     const weather = await getWeatherByCoords(position.coords.latitude, position.coords.longitude)
     weatherList.value = [weather]
-    selectedCityInfo.value = weather.name
   } catch (error) {
     weatherList.value = []
     errorMessage.value =
@@ -101,10 +96,6 @@ const loadDefaultCities = async () => {
   loading.value = false
 }
 
-const selectCard = (cityName) => {
-  selectedCityInfo.value = cityName
-}
-
 const goToDetail = (cityId, cityName) => {
   router.push({
     name: 'weather-detail',
@@ -112,10 +103,6 @@ const goToDetail = (cityId, cityName) => {
     query: { cityName },
   })
 }
-
-watch(selectedCityInfo, (newCityInfo, oldCityInfo) => {
-  console.log(`[watch] 이전 도시 정보: ${oldCityInfo}, 현재 도시 정보: ${newCityInfo}`)
-})
 
 onMounted(loadDefaultCities)
 </script>
@@ -145,7 +132,6 @@ onMounted(loadDefaultCities)
           v-for="weather in weatherList"
           :key="weather.id"
           :weather-data="weather"
-          @select-card="selectCard"
           @click-detail="goToDetail"
         />
         <p v-if="weatherList.length === 0" class="empty-message">
@@ -153,13 +139,6 @@ onMounted(loadDefaultCities)
         </p>
       </template>
     </BaseDashboardCard>
-
-    <p class="selection-message">
-      <template v-if="selectedCityInfo">
-        <strong>{{ selectedCityInfo }}</strong> 도시가 선택되었습니다.
-      </template>
-      <template v-else>카드를 클릭하거나 검색해 보세요.</template>
-    </p>
   </div>
 </template>
 
@@ -168,11 +147,6 @@ onMounted(loadDefaultCities)
   font-weight: 600;
 }
 
-.selection-message {
-  margin: 4px 4px 0;
-  color: var(--color-muted);
-  font-size: 0.8125rem;
-}
 .weather-loading {
   grid-column: 1 / -1;
 }

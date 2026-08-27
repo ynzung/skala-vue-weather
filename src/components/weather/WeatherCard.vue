@@ -18,7 +18,7 @@ const props = defineProps({
 })
 
 const configStore = useConfigStore()
-const emit = defineEmits(['select-card', 'click-detail'])
+const emit = defineEmits(['click-detail'])
 
 const displayTemp = computed(() => {
   const rawTemp = props.weatherData.temp
@@ -38,7 +38,7 @@ const iconUrl = computed(() =>
 const isHot = computed(() => props.weatherData.temp >= 25)
 
 const handleCardClick = () => {
-  emit('select-card', props.weatherData.name)
+  emit('click-detail', props.weatherData.id, props.weatherData.name)
 }
 
 const handleBtnClick = () => {
