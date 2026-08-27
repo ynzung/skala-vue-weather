@@ -148,7 +148,9 @@ onMounted(loadDefaultCities)
           @select-card="selectCard"
           @click-detail="goToDetail"
         />
-        <p v-if="weatherList.length === 0 && !errorMessage">표시할 날씨가 없습니다.</p>
+        <p v-if="weatherList.length === 0" class="empty-message">
+          {{ errorMessage || '표시할 날씨가 없습니다.' }}
+        </p>
       </template>
     </BaseDashboardCard>
 
@@ -176,5 +178,12 @@ onMounted(loadDefaultCities)
 }
 .weather-loading :deep(.el-skeleton__p) {
   height: 24px;
+}
+.empty-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px;
+  color: var(--color-muted);
+  text-align: center;
 }
 </style>
