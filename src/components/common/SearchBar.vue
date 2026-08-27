@@ -34,7 +34,7 @@ const onUseLocation = () => emit('use-location')
         type="search"
         :value="searchQuery"
         @input="onKeywordChange"
-        placeholder="도시 이름 입력 (예: Seoul, 서울)"
+        placeholder="지역명 입력"
         :disabled="loading"
       />
       <button
@@ -54,12 +54,7 @@ const onUseLocation = () => emit('use-location')
         내 위치
       </el-button>
     </div>
-    <p class="helper-text">
-      <template v-if="searchQuery">
-        검색 중인 도시: <strong>{{ searchQuery }}</strong>
-      </template>
-      <template v-else>도시 이름을 입력해 주세요.</template>
-    </p>
+    <p class="helper-text">정확한 검색을 위해 시·구·동 단위를 포함해 입력해 주세요.</p>
   </form>
 </template>
 
