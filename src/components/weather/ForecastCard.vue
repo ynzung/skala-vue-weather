@@ -56,3 +56,45 @@ const iconUrl = computed(() =>
     <span>강수 {{ forecastData.precipitationProbability }}%</span>
   </article>
 </template>
+
+<style scoped>
+.forecast-item {
+  min-width: 0;
+  padding: 14px 7px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+  background: rgb(255 255 255 / 90%);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.75rem;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.forecast-item:hover {
+  background: white;
+  border-color: var(--color-primary-border);
+}
+.forecast-item time {
+  color: var(--color-muted);
+  font-weight: 650;
+}
+.forecast-item strong {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+.forecast-item span {
+  overflow: hidden;
+  max-width: 100%;
+  color: #475569;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.forecast-icon {
+  width: 52px;
+  height: 52px;
+}
+</style>

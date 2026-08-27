@@ -113,3 +113,21 @@ onMounted(loadDefaultCities)
     </p>
   </div>
 </template>
+
+<style scoped>
+.weather-home h1 {
+  font-weight: 600;
+}
+
+.selection-message {
+  margin: 4px 4px 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.weather-loading {
+  grid-column: 1 / -1;
+}
+.weather-loading :deep(.el-skeleton__p) {
+  height: 24px;
+}
+</style>

@@ -69,3 +69,57 @@ const handleBtnClick = () => {
     <button type="button" class="button" @click.stop="handleBtnClick">상세보기</button>
   </article>
 </template>
+
+<style scoped>
+.weather-card {
+  min-width: 0;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  background: linear-gradient(145deg, #fff 0%, #f7fafb 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.weather-card:hover,
+.weather-card:focus-visible {
+  border-color: var(--color-primary-border);
+  box-shadow: 0 10px 24px rgb(91 143 168 / 10%);
+  outline: none;
+}
+.weather-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.weather-heading h3 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.weather-icon {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.weather-card p {
+  margin: 10px 0 6px;
+  font-size: 0.875rem;
+}
+.weather-badge {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.weather-card .button {
+  margin-top: 18px;
+  align-self: flex-start;
+}
+</style>

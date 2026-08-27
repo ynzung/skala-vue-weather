@@ -164,3 +164,89 @@ watch(() => route.params.cityId, loadCityWeather, { immediate: true })
     <RouterLink class="back-link" to="/">← 메인 대시보드로 돌아가기</RouterLink>
   </div>
 </template>
+
+<style scoped>
+.weather-detail-page {
+  max-width: none;
+}
+.weather-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+.weather-detail-heading h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+.weather-icon--large {
+  width: 92px;
+  height: 92px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.current-weather-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 0;
+}
+.forecast-section {
+  margin-top: 28px;
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+.forecast-section h2 {
+  margin: 0 0 18px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.forecast-tabs :deep(.el-tabs__header) {
+  margin-bottom: 18px;
+}
+.forecast-tabs :deep(.el-tabs__item) {
+  color: var(--color-muted);
+  font-weight: 650;
+}
+.forecast-tabs :deep(.el-tabs__item.is-active) {
+  color: var(--color-primary);
+}
+.forecast-timeline {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+.weather-detail-loading {
+  padding: 20px 0;
+}
+.weather-detail-loading :deep(.el-skeleton__p) {
+  height: 24px;
+}
+@media (max-width: 700px) {
+  .current-weather-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .forecast-section {
+    margin-right: -10px;
+    margin-left: -10px;
+    padding: 18px 14px;
+  }
+  .forecast-timeline {
+    display: flex;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .forecast-timeline > * {
+    width: 106px;
+    flex: 0 0 106px;
+    scroll-snap-align: start;
+  }
+}
+</style>

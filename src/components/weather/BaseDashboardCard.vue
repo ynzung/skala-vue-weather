@@ -8,3 +8,34 @@
     </div>
   </section>
 </template>
+
+<style scoped>
+.dashboard-section {
+  margin-bottom: 18px;
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid rgb(226 232 240 / 80%);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+}
+.dashboard-section h2 {
+  margin: 0 0 18px;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.dashboard-section__content {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 700px) {
+  .dashboard-section {
+    padding: 18px;
+    border-radius: 14px;
+  }
+  .dashboard-section__content {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
