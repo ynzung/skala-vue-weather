@@ -1,9 +1,13 @@
 <script setup>
-import TheWelcome from '../components/TheWelcome.vue'
+// import WeatherComposition from '../components/weather/WeatherComposition.vue'
+// import WeatherMock from '../components/weather/WeatherMock.vue'
+import WeatherParent from '../components/weather/WeatherParent.vue'
 </script>
 
 <template>
   <main>
-    <TheWelcome />
+    <WeatherParent />
+    <!-- <WeatherComposition /> -->
+    <!-- <WeatherMock /> -->
   </main>
 </template>

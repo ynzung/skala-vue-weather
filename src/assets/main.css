@@ -94,6 +94,30 @@ a {
   outline: none;
 }
 
+.search-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.search-controls .search-input {
+  flex: 1;
+}
+
+.button.search-button {
+  min-width: 88px;
+  margin-top: 0;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.error-message {
+  color: #c62828;
+}
+
 .search-input:focus {
   border-color: #2878d0;
   box-shadow: 0 0 0 3px #dbeafe;
