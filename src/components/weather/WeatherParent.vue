@@ -28,8 +28,11 @@ const handleCardClick = (cityName) => {
   selectedCityInfo.value = cityName
 }
 
-const showDetail = (cityName, status) => {
-  window.alert(`${cityName}의 현재 날씨는 [${status}] 상태입니다.`)
+const showDetail = (cityId) => {
+  const weather = weatherList.value.find((item) => item.id === cityId)
+  if (!weather) return
+
+  window.alert(`${weather.name}의 현재 날씨는 [${weather.status}] 상태입니다.`)
 }
 
 watch(selectedCityInfo, (newCityInfo, oldCityInfo) => {

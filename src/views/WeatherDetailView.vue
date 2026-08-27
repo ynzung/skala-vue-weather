@@ -1,0 +1,44 @@
+<script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+
+const weatherList = [
+  {
+    id: 'city_01',
+    name: '서울',
+    temp: 28,
+    status: '맑음',
+    humidity: 45,
+  },
+  { id: 'city_02', name: '수원', temp: 24, status: '비', humidity: 82 },
+  {
+    id: 'city_03',
+    name: '부산',
+    temp: 26,
+    status: '구름',
+    humidity: 68,
+  },
+]
+
+const cityWeather = computed(() =>
+  weatherList.find((weather) => weather.id === route.params.cityId),
+)
+</script>
+
+<template>
+  <main>
+    <template v-if="cityWeather">
+      <h1>{{ cityWeather.name }} 상세 날씨</h1>
+      <p>날씨: {{ cityWeather.status }}</p>
+      <p>현재 기온: {{ cityWeather.temp }}°C</p>
+      <p>습도: {{ cityWeather.humidity }}%</p>
+    </template>
+    <template v-else>
+      <h1>[{{ route.params.cityId }}] 도시 정보를 찾을 수 없습니다.</h1>
+    </template>
+
+    <RouterLink to="/">메인 대시보드로 돌아가기</RouterLink>
+  </main>
+</template>
