@@ -1,6 +1,9 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
+import { useRoute } from 'vue-router'
 import UnitToggler from './components/common/UnitToggler.vue'
+
+const route = useRoute()
 </script>
 
 <template>
@@ -10,7 +13,7 @@ import UnitToggler from './components/common/UnitToggler.vue'
         <RouterLink to="/">날씨 홈</RouterLink>
         <RouterLink to="/about">서비스 소개</RouterLink>
       </div>
-      <UnitToggler />
+      <UnitToggler v-if="route.meta.showUnitToggle" />
     </nav>
   </header>
 

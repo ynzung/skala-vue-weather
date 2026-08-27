@@ -7,6 +7,7 @@ const router = createRouter({
       path: '/',
       name: 'weather-home',
       component: () => import('../views/WeatherHomeView.vue'),
+      meta: { showUnitToggle: true },
     },
     {
       path: '/about',
@@ -17,6 +18,7 @@ const router = createRouter({
       path: '/weather/:cityId',
       name: 'weather-detail',
       component: () => import('../views/WeatherDetailView.vue'),
+      meta: { showUnitToggle: true },
     },
     {
       path: '/:pathMatch(.*)*',
