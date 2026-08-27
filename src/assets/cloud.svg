@@ -1,0 +1,17 @@
+<svg width="240" height="176" viewBox="0 0 240 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cloud-gradient" x1="72" y1="39" x2="151" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E8F0F5"/>
+    </linearGradient>
+    <filter id="cloud-shadow" x="-5" y="0" width="250" height="176" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#2A4A5E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <path
+    d="M67 126C42.7 126 23 108.5 23 87C23 67.2 39.8 50.8 61.6 48.3C69.5 26.3 91.9 12 116.5 12C146.4 12 171 32.9 174.1 59.8C198 60.7 217 78.1 217 99.5C217 121.5 197 139 172.3 139H67V126Z"
+    fill="url(#cloud-gradient)"
+    filter="url(#cloud-shadow)"
+  />
+  <ellipse cx="87" cy="49" rx="25" ry="18" fill="white" fill-opacity="0.42"/>
+</svg>
