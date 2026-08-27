@@ -29,6 +29,12 @@ const displayTemp = computed(() => {
   return rawTemp
 })
 
+const iconUrl = computed(() =>
+  props.weatherData.icon
+    ? `https://openweathermap.org/img/wn/${props.weatherData.icon}@2x.png`
+    : '',
+)
+
 const handleCardClick = () => {
   emit('select-card', props.weatherData.name)
 }
@@ -46,7 +52,15 @@ const handleBtnClick = () => {
     @keydown.enter="handleCardClick"
   >
     <div>
-      <h3>{{ weatherData.name }} ({{ weatherData.status }})</h3>
+      <div class="weather-heading">
+        <img
+          v-if="iconUrl"
+          class="weather-icon"
+          :src="iconUrl"
+          :alt="`${weatherData.status} 아이콘`"
+        />
+        <h3>{{ weatherData.name }} ({{ weatherData.status }})</h3>
+      </div>
       <p>현재 기온: {{ displayTemp }}{{ configStore.unitSymbol }}</p>
       <span class="weather-badge">
         {{ weatherData.temp >= 25 ? '🔥 더움' : '❄️ 신선함' }}

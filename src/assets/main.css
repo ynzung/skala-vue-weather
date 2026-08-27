@@ -147,7 +147,30 @@ a {
 }
 
 .weather-card h3 {
-  margin-top: 0;
+  margin: 0;
+}
+
+.weather-heading,
+.weather-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weather-detail-heading h1 {
+  margin: 0;
+}
+
+.weather-icon {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.weather-icon--large {
+  width: 100px;
+  height: 100px;
 }
 
 .weather-badge {
