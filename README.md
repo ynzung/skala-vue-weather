@@ -1,44 +1,181 @@
-# skala-vue-weather
+# SKALA Vue Weather
 
-This template should help get you started developing with Vue 3 in Vite.
+OpenWeather API를 활용해 도시별 현재 날씨와 시간대별 예보를 확인하는 Vue 3 기반 날씨 대시보드입니다.
 
-## Recommended IDE Setup
+**배포 주소:** [SKALA Vue Weather](https://skala-vue-weather-nine.vercel.app/)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## 화면
 
-## Recommended Browser Setup
+### 홈
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+<img width="600" alt="날씨 대시보드 홈 화면" src="https://github.com/user-attachments/assets/fea243ae-d692-40d9-ace8-cd3b073bc758" />
 
-## Customize configuration
+도시별 현재 날씨를 확인하고 원하는 지역을 검색할 수 있습니다.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+### 상세 날씨
 
-## Project Setup
+<img width="600" alt="도시 상세 날씨 화면" src="https://github.com/user-attachments/assets/4c3d41bd-3dca-40d8-a0a3-0ab3a7c137a2" />
+
+선택한 도시의 현재 날씨와 날짜별 시간대 예보를 확인할 수 있습니다.
+
+### 모바일
+
+| 홈                                                                                                                             | 상세 날씨                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| <img width="250" alt="모바일 홈 화면" src="https://github.com/user-attachments/assets/f8a8a72d-85a5-479d-a277-c44b244368c6" /> | <img width="250" alt="모바일 상세 날씨 화면" src="https://github.com/user-attachments/assets/d18fd478-f27d-4162-afd2-52b8ba5bd942" /> |
+
+모바일 화면에서도 날씨 카드와 시간대별 예보를 확인할 수 있습니다.
+
+## 주요 기능
+
+- 서울, 수원, 부산의 현재 날씨를 기본 화면에 표시
+- 도시명 검색 및 한국어 주요 도시명 지원
+- 브라우저 위치 정보를 활용한 현재 위치 날씨 조회
+- 도시별 현재 기온, 체감 온도, 습도, 풍속 확인
+- 날짜별 3시간 단위 날씨 및 강수 확률 확인
+- 섭씨(°C)와 화씨(°F) 전환
+- 로딩, 검색 실패, 위치 권한 거부 등 상태별 안내
+- 모바일 화면에 대응하는 반응형 UI
+
+## 기술 스택
+
+- Vue 3 Composition API
+- Vite
+- Vue Router
+- Pinia
+- Axios
+- Element Plus
+- OpenWeather API
+
+### Element Plus 활용
+
+버튼과 로딩 화면, 예보 탭에는 Element Plus를 사용하고 날씨 정보 영역은 별도 컴포넌트로 만들었습니다.
+
+| 사용 요소             | 적용 내용                                                    |
+| --------------------- | ------------------------------------------------------------ |
+| `ElButton`            | 현재 위치 날씨를 조회하는 버튼과 로딩 상태 표시              |
+| `ElSkeleton`          | 홈과 상세 페이지에서 API 응답을 기다리는 동안 로딩 화면 표시 |
+| `ElTabs`, `ElTabPane` | 상세 페이지의 5일·3시간 단위 예보를 날짜별로 구분            |
+| `Location` 아이콘     | 현재 위치 버튼의 용도를 시각적으로 표시                      |
+
+Element Plus는 `main.js`에서 전역으로 등록하고 CSS 변수와 `scoped` 스타일로 디자인을 조정했습니다.
+
+## 실행 방법
+
+### 실행 환경
+
+- Node.js `20.19.0` 이상 또는 `22.12.0` 이상
+- npm
+- [OpenWeather API Key](https://openweathermap.org/api)
+
+### 설치
 
 ```sh
+git clone <repository-url>
+cd skala-vue-weather
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### 환경 변수 설정
+
+프로젝트 루트에 `.env.local` 파일을 만들고 OpenWeather API 키를 입력합니다.
+
+```env
+VITE_OPENWEATHER_API_KEY=your_api_key
+```
+
+> 환경 변수 이름은 반드시 `VITE_`로 시작해야 클라이언트 코드에서 읽을 수 있습니다. 단, `VITE_` 환경 변수는 빌드 결과에 포함되므로 API 키를 완전히 숨기는 방법은 아닙니다.
+
+### 개발 서버 실행
 
 ```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+터미널에 표시되는 로컬 주소로 접속합니다. 현재 위치 기능을 사용하려면 브라우저의 위치 권한을 허용해야 합니다.
 
-```sh
-npm run build
+## 명령어 설명
+
+| 명령어           | 설명                              |
+| ---------------- | --------------------------------- |
+| `npm run dev`    | 개발 서버 실행                    |
+| `npm run build`  | 프로덕션 빌드 생성                |
+| `npm run lint`   | oxlint와 ESLint 검사 및 자동 수정 |
+| `npm run format` | `src` 디렉터리의 코드 포맷팅      |
+
+## 화면 및 라우트
+
+| 경로               | 설명                                    |
+| ------------------ | --------------------------------------- |
+| `/`                | 도시 검색과 지역별 현재 날씨 대시보드   |
+| `/weather/:cityId` | 선택한 도시의 상세 날씨와 시간대별 예보 |
+| `/about`           | 서비스 소개                             |
+
+## 프로젝트 구조
+
+```text
+src/
+├── apis/                 # OpenWeather API 요청 및 응답 정규화
+├── assets/               # 공통 스타일과 정적 리소스
+├── components/
+│   ├── common/           # 검색창, 단위 전환, 공통 카드
+│   └── weather/          # 현재 날씨와 예보 표시 컴포넌트
+├── router/               # 애플리케이션 라우트
+├── stores/               # Pinia 기반 온도 단위 상태
+├── views/                # 홈, 상세, 소개, 404 화면
+├── App.vue               # 공통 헤더와 라우터 뷰
+└── main.js               # Vue 애플리케이션 진입점
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## API 사용 범위
 
-```sh
-npm run lint
-```
+이 프로젝트는 OpenWeather의 다음 엔드포인트를 사용합니다.
+
+- `/data/2.5/weather`: 도시명, 도시 ID 또는 좌표 기반 현재 날씨
+- `/data/2.5/forecast`: 도시 ID 기반 5일·3시간 단위 예보
+
+API 요청은 미터법(`units=metric`)과 한국어(`lang=kr`)를 기본값으로 사용합니다. 화면에서 화씨를 선택하면 클라이언트에서 섭씨 값을 변환합니다.
+
+## 프로젝트 진행 과정
+
+4일간 수업 진도에 따라 Vue의 개념을 배우고 관련 실습을 진행했다. 날씨 프로젝트도 정적인 데이터 출력에서 시작해 컴포넌트, 라우터, API 연동 순서로 조금씩 확장됐다.
+
+처음에는 `WeatherMock`에서 정적인 날씨 데이터를 화면에 출력하고, `WeatherComposition`으로 옮기면서 `ref`, `computed`, `props`, `emit`의 역할을 익혔다. 이후 검색창과 날씨 카드를 별도 컴포넌트로 나누고 Vue Router를 연결해 홈, 상세, 소개 화면을 구성했다. 섭씨와 화씨 단위는 여러 화면에서 함께 바뀌어야 했기 때문에 Pinia 스토어에서 관리했다.
+
+기본 구조를 만든 뒤 Axios로 OpenWeather API를 연결했다. 처음에는 서울처럼 정해진 도시 하나만 요청했던 이전 실습과 비슷하게 시작했지만, 이번에는 기본 도시 세 곳을 불러오고 검색어에 따라 새로운 요청을 보내도록 확장했다. 여러 도시를 동시에 조회할 때는 한 요청의 실패가 전체 결과에 영향을 주지 않도록 `Promise.allSettled`를 사용했다. API 응답이 늦어지는 경우를 대비해 요청 시간도 제한하고, 인증 오류·검색 결과 없음·시간 초과에 따라 안내 문구를 나눴다.
+
+검색 기능을 만들면서 한글 지역명을 어떻게 처리할지가 가장 고민됐다. 주요 도시는 `서울`을 `Seoul,KR`로 바꾸는 별칭을 사용하고, 별칭에 없는 `판교동` 같은 검색어는 그대로 API에 전달했다. 이 과정에서 동 단위 검색 결과가 상위 도시와 같은 ID를 사용하는 경우도 있었다. 예를 들어 검색한 지역과 API가 돌려준 도시명이 달라 카드와 상세 페이지의 이름이 바뀌는 문제가 생겼다. 실제 날씨 조회에는 API의 도시 ID를 사용하고, 화면에는 사용자가 검색한 이름을 라우터 쿼리로 전달하는 방식으로 정리했다. 응답 도시명에 붙는 `-si`와 일정하지 않은 날씨 설명도 화면에 출력하기 전에 별도로 변환했다.
+
+상세 페이지는 처음에 정해진 도시 데이터만 보여 주는 문제가 있었다. 컴포넌트가 처음 열릴 때만 데이터를 가져오는 대신 URL의 `cityId` 변경을 감시하도록 수정해, 선택한 카드에 맞는 날씨를 다시 조회했다. 현재 날씨 다음에는 `/forecast` 응답을 추가했는데, 현재 날씨와 예보 중 하나만 실패할 수도 있어서 두 요청의 결과를 따로 처리했다. 예보 시간은 API가 제공하는 도시별 시간대 값을 반영해 날짜별로 묶었다.
+
+기능이 늘어나면서 상세 화면의 코드도 길어졌다. 반복되는 시간대별 예보는 `ForecastCard`, 현재 날씨 항목은 `WeatherStatCard`로 분리해 데이터만 전달하도록 바꿨다. 이후 Element Plus의 탭으로 날짜별 예보를 나누고, 스켈레톤과 로딩 버튼으로 요청 중인 상태를 표시했다. 검색 버튼의 높이가 입력창과 맞지 않았던 문제는 공통 CSS가 컴포넌트 스타일을 덮어쓴 것이 원인이었다. 이 문제를 계기로 공통 스타일만 `main.css`에 남기고 각 컴포넌트에서만 사용하는 스타일은 `scoped` 영역으로 옮겼다.
+
+마지막에는 현재 위치 조회와 반응형 화면을 추가했다. 위치 조회는 일반 API 오류와 달리 권한 거부, 위치 확인 실패, 시간 초과를 별도로 처리해야 했다. 기능과 오류 화면을 확인한 뒤 Vercel 환경 변수를 설정해 배포했다. 구현하면서 화면에 데이터가 나오는 것만큼 검색어, 로딩, 오류처럼 사용자가 마주치는 여러 상태를 함께 처리하는 것이 중요하다는 점을 배웠다.
+
+## 4일간의 학습 회고
+
+### 배운 점
+
+프론트엔드 개발 경험은 있었지만 이전까지는 React와 Next.js만 사용했기 때문에 Vue는 이번에 처음 접했다. 문법은 달랐지만 컴포넌트를 나누고 상태에 따라 화면을 바꾸는 방식은 익숙했다. React에서 사용하던 개념과 Vue의 `props`, `emit`, `ref`, `computed`를 하나씩 비교해 보는 과정이 재미있었다.
+
+React의 state처럼 직접 바뀌는 값은 Vue에서 `ref`로 관리했고, 기존 값을 바탕으로 계산되는 값은 `computed`로 처리했다. React에서 자식 컴포넌트에 함수를 전달하던 방식과 Vue의 `emit`, 전역 상태를 관리하던 방식과 Pinia를 비교해 보면서 Vue의 데이터 흐름을 이해할 수 있었다.
+
+OpenWeather API는 이전에도 사용해 본 적이 있다. 당시에는 요청 파라미터에 서울을 고정해 두고 날씨 정보를 받아 오는 간단한 실습만 했다. 이번에는 도시명, 도시 ID, 현재 위치의 좌표로 데이터를 요청하고 현재 날씨뿐 아니라 시간대별 예보도 함께 사용했다. 같은 API라도 어떤 값을 요청하고 어떻게 가공하는지에 따라 훨씬 다양한 기능을 만들 수 있다는 점을 알게 됐다.
+
+### 느낀 점
+
+가장 편하다고 느낀 부분은 Element Plus를 사용하는 과정이었다. React와 Next.js로 개발할 때는 shadcn/ui나 Radix UI를 주로 사용했다. 특히 shadcn/ui는 컴포넌트 소스가 프로젝트 안에 추가되는 방식이라 자유롭게 수정할 수 있는 대신, 처음 구조를 확인하고 원하는 형태로 바꾸는 과정이 필요했다.
+
+Element Plus의 스켈레톤은 패키지를 등록한 뒤 `ElSkeleton` 컴포넌트를 바로 배치하고 옵션만 지정하면 돼서 간단했다. 탭이나 로딩 버튼도 비슷한 방식으로 적용할 수 있었다. 빠르게 화면을 구성해야 하는 상황에서는 이런 UI 라이브러리가 편리하다고 느꼈다. 반대로 정해진 기본 스타일이 있기 때문에 디자인을 세밀하게 바꾸려면 컴포넌트 내부 스타일과 CSS 변수를 확인해야 한다는 차이도 있었다.
+
+4일 동안 새로운 프레임워크를 배우면서 문법을 외우는 것보다 기존에 알고 있던 개념과 연결해 보는 것이 이해에 도움이 됐다. 기능을 추가한 뒤 도시명에 `-si`가 붙거나 날씨 설명이 자연스럽지 않은 문제도 있었는데, 실제 데이터를 여러 번 확인하면서 하나씩 수정했다. 짧은 기간이었지만 Vue의 기본 문법부터 라우팅, 상태 관리, API 연동까지 직접 연결해 볼 수 있었다.
+
+## 한계점과 개선 방향
+
+4일이라는 짧은 기간 안에 기능 구현과 배포까지 진행해 기본적인 흐름은 완성했지만, 아직 보완할 부분이 있다.
+
+- 한글 도시명 변환이 미리 작성한 목록을 기준으로 동작해, 목록에 없는 지역은 검색 결과가 일정하지 않을 수 있다. 이후에는 좌표 검색이나 별도의 지역 데이터로 검색 범위를 넓히고 싶다.
+- API 요청과 온도 변환 로직에 대한 자동화 테스트가 없다. 컴포넌트 테스트와 API 모킹을 추가해 수정 이후에도 기존 기능이 유지되는지 확인할 필요가 있다.
+- 즐겨찾기나 최근 검색 기록이 없어 새로고침하면 사용 기록이 남지 않는다. 로컬 스토리지와 Pinia를 함께 사용하면 개선할 수 있을 것 같다.
+- 현재는 클라이언트에서 OpenWeather API를 직접 호출한다. `VITE_` 환경 변수도 빌드된 JavaScript에서 확인할 수 있으므로 실제 운영 서비스라면 서버나 서버리스 함수를 통한 요청 구조를 검토해야 한다.
+- 날씨 정보의 종류와 시각적 표현이 아직 단순하다. 일출·일몰, 미세먼지 등의 정보를 추가하고 접근성과 모바일 사용성도 더 자세히 점검하고 싶다.
