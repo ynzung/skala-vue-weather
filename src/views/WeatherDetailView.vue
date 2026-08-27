@@ -135,7 +135,7 @@ watch(() => route.params.cityId, loadCityWeather, { immediate: true })
       </dl>
 
       <section class="forecast-section">
-        <h2>5일 날씨 예보</h2>
+        <h2>시간대별 날씨 예보</h2>
         <p v-if="forecastErrorMessage" class="error-message">{{ forecastErrorMessage }}</p>
         <el-tabs v-else v-model="activeForecastDate" class="forecast-tabs" stretch>
           <el-tab-pane
