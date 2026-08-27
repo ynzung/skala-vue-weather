@@ -39,14 +39,19 @@ const handleBtnClick = () => {
 </script>
 
 <template>
-  <article @click="handleCardClick" @keydown.enter="handleCardClick">
+  <article
+    class="weather-card"
+    tabindex="0"
+    @click="handleCardClick"
+    @keydown.enter="handleCardClick"
+  >
     <div>
       <h3>{{ weatherData.name }} ({{ weatherData.status }})</h3>
       <p>현재 기온: {{ displayTemp }}{{ configStore.unitSymbol }}</p>
-      <span>
+      <span class="weather-badge">
         {{ weatherData.temp >= 25 ? '🔥 더움' : '❄️ 신선함' }}
       </span>
     </div>
-    <button type="button" @click.stop="handleBtnClick">상세보기</button>
+    <button type="button" class="button" @click.stop="handleBtnClick">상세보기</button>
   </article>
 </template>

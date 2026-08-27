@@ -1,7 +1,7 @@
 <template>
-  <main>
+  <div class="page simple-page">
     <h1>페이지를 찾을 수 없습니다.</h1>
     <p>요청한 주소가 존재하지 않습니다.</p>
-    <RouterLink to="/">메인 대시보드로 돌아가기</RouterLink>
-  </main>
+    <RouterLink class="back-link" to="/">← 메인 대시보드로 돌아가기</RouterLink>
+  </div>
 </template>

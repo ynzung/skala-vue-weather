@@ -39,7 +39,7 @@ const displayTemp = computed(() => {
 </script>
 
 <template>
-  <main>
+  <div class="page simple-page">
     <template v-if="cityWeather">
       <h1>{{ cityWeather.name }} 상세 날씨</h1>
       <p>날씨: {{ cityWeather.status }}</p>
@@ -50,6 +50,6 @@ const displayTemp = computed(() => {
       <h1>[{{ route.params.cityId }}] 도시 정보를 찾을 수 없습니다.</h1>
     </template>
 
-    <RouterLink to="/">메인 대시보드로 돌아가기</RouterLink>
-  </main>
+    <RouterLink class="back-link" to="/">← 메인 대시보드로 돌아가기</RouterLink>
+  </div>
 </template>

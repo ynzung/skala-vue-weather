@@ -4,15 +4,17 @@ import UnitToggler from './components/weather/UnitToggler.vue'
 </script>
 
 <template>
-  <header>
-    <nav>
-      <RouterLink to="/">날씨 홈</RouterLink>
-      <RouterLink to="/about">서비스 소개</RouterLink>
+  <header class="app-header">
+    <nav class="app-nav">
+      <div class="nav-links">
+        <RouterLink to="/">날씨 홈</RouterLink>
+        <RouterLink to="/about">서비스 소개</RouterLink>
+      </div>
       <UnitToggler />
     </nav>
   </header>
 
-  <main>
+  <main class="app-content">
     <RouterView />
   </main>
 </template>

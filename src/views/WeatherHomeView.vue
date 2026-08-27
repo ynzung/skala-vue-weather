@@ -45,7 +45,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <main>
+  <div class="page weather-home">
     <h1>날씨 대시보드</h1>
 
     <BaseDashboardCard>
@@ -65,11 +65,11 @@ watchEffect(() => {
       <p v-if="filteredWeatherList.length === 0">검색 결과가 없습니다.</p>
     </BaseDashboardCard>
 
-    <p>
+    <p class="selection-message">
       <template v-if="selectedCityInfo">
         <strong>{{ selectedCityInfo }}</strong> 도시가 선택되었습니다.
       </template>
       <template v-else>카드를 클릭하거나 검색해 보세요.</template>
     </p>
-  </main>
+  </div>
 </template>

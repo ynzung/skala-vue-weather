@@ -1,9 +1,9 @@
 <template>
-  <section>
+  <section class="dashboard-section">
     <h2>
       <slot name="title"></slot>
     </h2>
-    <div>
+    <div class="dashboard-section__content">
       <slot></slot>
     </div>
   </section>
