@@ -1,8 +1,10 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { useConfigStore } from '../stores/configStore'
 
 const route = useRoute()
+const configStore = useConfigStore()
 
 const weatherList = [
   {
@@ -25,6 +27,15 @@ const weatherList = [
 const cityWeather = computed(() =>
   weatherList.find((weather) => weather.id === route.params.cityId),
 )
+
+const displayTemp = computed(() => {
+  if (!cityWeather.value) return null
+  if (configStore.unit === 'fahrenheit') {
+    return Math.round((cityWeather.value.temp * 9) / 5 + 32)
+  }
+
+  return cityWeather.value.temp
+})
 </script>
 
 <template>
@@ -32,7 +43,7 @@ const cityWeather = computed(() =>
     <template v-if="cityWeather">
       <h1>{{ cityWeather.name }} 상세 날씨</h1>
       <p>날씨: {{ cityWeather.status }}</p>
-      <p>현재 기온: {{ cityWeather.temp }}°C</p>
+      <p>현재 기온: {{ displayTemp }}{{ configStore.unitSymbol }}</p>
       <p>습도: {{ cityWeather.humidity }}%</p>
     </template>
     <template v-else>

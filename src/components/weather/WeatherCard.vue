@@ -1,4 +1,7 @@
 <script setup>
+import { computed } from 'vue'
+import { useConfigStore } from '../../stores/configStore'
+
 const props = defineProps({
   weatherData: {
     type: Object,
@@ -14,7 +17,17 @@ const props = defineProps({
   },
 })
 
+const configStore = useConfigStore()
 const emit = defineEmits(['select-card', 'click-detail'])
+
+const displayTemp = computed(() => {
+  const rawTemp = props.weatherData.temp
+  if (configStore.unit === 'fahrenheit') {
+    return Math.round((rawTemp * 9) / 5 + 32)
+  }
+
+  return rawTemp
+})
 
 const handleCardClick = () => {
   emit('select-card', props.weatherData.name)
@@ -29,7 +42,7 @@ const handleBtnClick = () => {
   <article @click="handleCardClick" @keydown.enter="handleCardClick">
     <div>
       <h3>{{ weatherData.name }} ({{ weatherData.status }})</h3>
-      <p>현재 기온: {{ weatherData.temp }}°C</p>
+      <p>현재 기온: {{ displayTemp }}{{ configStore.unitSymbol }}</p>
       <span>
         {{ weatherData.temp >= 25 ? '🔥 더움' : '❄️ 신선함' }}
       </span>
