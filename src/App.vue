@@ -1,6 +1,5 @@
 <script setup>
-import { RouterLink, RouterView } from 'vue-router'
-import { useRoute } from 'vue-router'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import UnitToggler from './components/common/UnitToggler.vue'
 
 const route = useRoute()
@@ -27,9 +26,8 @@ const route = useRoute()
   position: sticky;
   z-index: 10;
   top: 0;
-  background: rgb(255 255 255 / 82%);
-  border-bottom: 1px solid rgb(226 232 240 / 75%);
-  backdrop-filter: blur(14px);
+  background: #fff;
+  border-bottom: 1px solid var(--color-border);
 }
 .app-nav,
 .app-content {
@@ -39,26 +37,31 @@ const route = useRoute()
   padding-left: 24px;
 }
 .app-nav {
-  min-height: 68px;
+  min-height: 62px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 .nav-links {
   display: flex;
-  gap: 8px;
+  align-self: stretch;
+  gap: 24px;
 }
 .nav-links a {
-  padding: 8px 12px;
+  padding: 0 2px;
+  display: flex;
+  align-items: center;
   color: var(--color-muted);
-  border-radius: 8px;
+  border-bottom: 2px solid transparent;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
-.nav-links a:hover,
+.nav-links a:hover {
+  color: var(--color-text);
+}
 .nav-links a.router-link-active {
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
+  color: var(--color-text);
+  border-bottom-color: var(--color-text);
 }
 .app-content {
   padding-top: 40px;
