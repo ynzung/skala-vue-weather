@@ -11,6 +11,8 @@ const cityWeather = ref(null)
 const loading = ref(true)
 const errorMessage = ref('')
 
+const displayCityName = computed(() => route.query.cityName || cityWeather.value?.name || '')
+
 const displayTemp = computed(() => {
   if (!cityWeather.value) return null
   if (configStore.unit === 'fahrenheit') {
@@ -41,7 +43,7 @@ watch(() => route.params.cityId, loadCityWeather, { immediate: true })
   <div class="page simple-page">
     <p v-if="loading">상세 날씨를 불러오는 중입니다.</p>
     <template v-else-if="cityWeather">
-      <h1>{{ cityWeather.name }} 상세 날씨</h1>
+      <h1>{{ displayCityName }} 상세 날씨</h1>
       <p>날씨: {{ cityWeather.status }}</p>
       <p>현재 기온: {{ displayTemp }}{{ configStore.unitSymbol }}</p>
       <p>습도: {{ cityWeather.humidity }}%</p>

@@ -34,7 +34,7 @@ const handleCardClick = () => {
 }
 
 const handleBtnClick = () => {
-  emit('click-detail', props.weatherData.id)
+  emit('click-detail', props.weatherData.id, props.weatherData.name)
 }
 </script>
 

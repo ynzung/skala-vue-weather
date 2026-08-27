@@ -60,8 +60,12 @@ const selectCard = (cityName) => {
   selectedCityInfo.value = cityName
 }
 
-const goToDetail = (cityId) => {
-  router.push(`/weather/${cityId}`)
+const goToDetail = (cityId, cityName) => {
+  router.push({
+    name: 'weather-detail',
+    params: { cityId },
+    query: { cityName },
+  })
 }
 
 watch(selectedCityInfo, (newCityInfo, oldCityInfo) => {

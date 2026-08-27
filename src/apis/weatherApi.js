@@ -5,6 +5,25 @@ const weatherClient = axios.create({
   timeout: 10000,
 })
 
+const koreanCityAliases = {
+  서울: 'Seoul,KR',
+  부산: 'Busan,KR',
+  대구: 'Daegu,KR',
+  인천: 'Incheon,KR',
+  광주: 'Gwangju,KR',
+  대전: 'Daejeon,KR',
+  울산: 'Ulsan,KR',
+  세종: 'Sejong,KR',
+  수원: 'Suwon,KR',
+  제주: 'Jeju City,KR',
+  춘천: 'Chuncheon,KR',
+  강릉: 'Gangneung,KR',
+  전주: 'Jeonju,KR',
+  청주: 'Cheongju,KR',
+  창원: 'Changwon,KR',
+  포항: 'Pohang,KR',
+}
+
 const getApiKey = () => {
   const apiKey = import.meta.env.VITE_OPENWEATHER_API_KEY
 
@@ -42,8 +61,14 @@ const requestWeather = async (params) => {
   return normalizeWeather(data)
 }
 
-export const getWeatherByCity = (city) => {
-  return requestWeather({ q: city.trim() })
+export const getWeatherByCity = async (city) => {
+  const trimmedCity = city.trim()
+  const weather = await requestWeather({ q: koreanCityAliases[trimmedCity] ?? trimmedCity })
+
+  return {
+    ...weather,
+    name: /[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(trimmedCity) ? trimmedCity : weather.name,
+  }
 }
 
 export const getWeatherById = (cityId) => requestWeather({ id: cityId })
